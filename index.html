@@ -675,6 +675,76 @@
       font-size: 12px; color: rgba(255,255,255,0.70);
     }
 
+    /* Profile card - flip */
+    .profile-card-flip {
+      position: relative;
+      perspective: 1800px;
+      cursor: pointer;
+      border-radius: var(--r-2xl);
+    }
+    .profile-card-flip:focus-visible {
+      outline: 2px solid var(--c-accent);
+      outline-offset: 4px;
+    }
+    .profile-card-flip__inner {
+      display: grid;
+      transform-style: preserve-3d;
+      transition: transform 700ms cubic-bezier(0.4, 0.1, 0.2, 1);
+    }
+    .profile-card-flip.is-flipped .profile-card-flip__inner {
+      transform: rotateY(180deg);
+    }
+    .profile-card-flip__inner > * {
+      grid-area: 1 / 1;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .profile-card--back {
+      transform: rotateY(180deg);
+      background: var(--c-primary);
+      border-radius: var(--r-2xl);
+      overflow: hidden;
+      position: relative;
+      display: flex; flex-direction: column;
+      height: 100%;
+    }
+    .profile-flip-hint {
+      position: absolute; top: 20px; right: 20px; z-index: 2;
+      width: 30px; height: 30px; border-radius: 50%;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.16);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--c-accent);
+      pointer-events: none;
+      transition: background 200ms;
+    }
+    .profile-flip-hint svg { width: 14px; height: 14px; }
+    .profile-card-flip:hover .profile-flip-hint,
+    .profile-card-flip:focus-visible .profile-flip-hint {
+      background: rgba(255,255,255,0.14);
+    }
+    .profile-card-back__photo {
+      width: 100%; height: 230px; overflow: hidden; flex-shrink: 0;
+    }
+    .profile-card-back__photo img {
+      width: 100%; height: 100%; object-fit: cover; object-position: center 12%; display: block;
+    }
+    .profile-card-back__body {
+      padding: 26px 32px 30px;
+    }
+    .profile-card-back__name {
+      font-family: var(--f-display);
+      font-size: 21px; font-weight: 500;
+      color: white; letter-spacing: -0.01em;
+      margin-bottom: 14px;
+    }
+    .profile-card-back__bio p {
+      font-size: 13px; line-height: 1.7;
+      color: rgba(255,255,255,0.75);
+      margin-bottom: 12px;
+    }
+    .profile-card-back__bio p:last-child { margin-bottom: 0; }
+
     /* ════════════════════════════════════════════════════════════════
        PILLARS / APPROACH
     ════════════════════════════════════════════════════════════════ */
@@ -1131,6 +1201,9 @@
     /* Section headers stay centered */
     [dir="rtl"] .sec-header { text-align: center; }
     [dir="rtl"] .sec-header .sec-sub { direction: rtl; }
+
+    /* Flip-hint icon mirrors to the opposite corner in RTL */
+    [dir="rtl"] .profile-flip-hint { right: auto; left: 20px; }
 
     /* ════════════════════════════════════════════════════════════════
        RESPONSIVE
@@ -1695,7 +1768,15 @@
 
           <!-- Profile card -->
           <div class="rev d2">
-            <div class="profile-card" role="complementary" aria-label="Attorney profile card">
+            <div class="profile-card-flip" id="profile-flip" role="button" tabindex="0" aria-pressed="false" aria-label="View attorney bio">
+            <div class="profile-card-flip__inner">
+            <div class="profile-card">
+              <span class="profile-flip-hint" aria-hidden="true">
+                <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M2.5 8a5.5 5.5 0 0 1 9.5-3.8M13.5 8a5.5 5.5 0 0 1-9.5 3.8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+                  <path d="M12 1.8v2.8h-2.8M4 14.2v-2.8h2.8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
               <div class="profile-card__eyebrow" data-i18n="profile-eyebrow">Attorney at Law</div>
               <div class="profile-card__monogram" aria-hidden="true">
                 <svg class="profile-card__monogram-mark" viewBox="57.9 38.5 726.1 518.2" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
@@ -1753,6 +1834,29 @@
                 <span class="lang-chip" role="listitem" data-i18n="lang-he">Hebrew</span>
                 <span class="lang-chip" role="listitem" data-i18n="lang-ar">Arabic</span>
               </div>
+            </div>
+
+            <div class="profile-card--back" aria-hidden="true">
+              <span class="profile-flip-hint" aria-hidden="true">
+                <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M2.5 8a5.5 5.5 0 0 1 9.5-3.8M13.5 8a5.5 5.5 0 0 1-9.5 3.8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+                  <path d="M12 1.8v2.8h-2.8M4 14.2v-2.8h2.8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <div class="profile-card-back__photo">
+                <img src="attorney.jpg" data-i18n-alt="profile-flip-photo-alt" alt="Maroun Mansour, Attorney at Law" draggable="false">
+              </div>
+              <div class="profile-card-back__body">
+                <div class="profile-card-back__name" data-i18n="profile-flip-name">Maroun Mansour, Esq.</div>
+                <div class="profile-card-back__bio" data-i18n="profile-flip-bio">
+                  <p>An attorney with a multidisciplinary approach to law, business, and technology - combining strategic thinking, broad perspective, and a commitment to professional excellence.</p>
+                  <p>Holder of a combined LL.M. from Tel Aviv University and the University of California, Berkeley (UC Berkeley), and a graduate of two professional programs at Harvard University: CS50&rsquo;s Computer Science for Lawyers and Financial Analysis and Valuation for Lawyers.</p>
+                  <p>I believe in providing personal, thorough, and meticulous legal service grounded in deep knowledge, creative thinking, and a true understanding of each client&rsquo;s needs - always striving to achieve the best possible legal outcome for them.</p>
+                </div>
+              </div>
+            </div>
+
+            </div>
             </div>
           </div>
 
@@ -2188,6 +2292,15 @@
         'lang-he': 'Hebrew',
         'lang-ar': 'Arabic',
 
+        'profile-flip-name': 'Maroun Mansour, Esq.',
+        'profile-flip-photo-alt': 'Maroun Mansour, Attorney at Law',
+        'profile-flip-bio':
+          '<p>An attorney with a multidisciplinary approach to law, business, and technology - combining strategic thinking, broad perspective, and a commitment to professional excellence.</p>' +
+          '<p>Holder of a combined LL.M. from Tel Aviv University and the University of California, Berkeley (UC Berkeley), and a graduate of two professional programs at Harvard University: CS50’s Computer Science for Lawyers and Financial Analysis and Valuation for Lawyers.</p>' +
+          '<p>I believe in providing personal, thorough, and meticulous legal service grounded in deep knowledge, creative thinking, and a true understanding of each client’s needs - always striving to achieve the best possible legal outcome for them.</p>',
+        'profile-flip-to-bio':  'View attorney bio',
+        'profile-flip-to-card': 'Back to contact details',
+
         'approach-eyebrow': 'How We Work',
         'approach-h2':      'Legal Advice That Actually Helps',
         'approach-sub':     'Three principles that shape every client engagement - from first call to final signature.',
@@ -2318,6 +2431,15 @@
         'lang-en': 'אנגלית',
         'lang-he': 'עברית',
         'lang-ar': 'ערבית',
+
+        'profile-flip-name': 'עו"ד מארון מנסור',
+        'profile-flip-photo-alt': 'מארון מנסור, עורך דין',
+        'profile-flip-bio':
+          '<p>עורך דין בעל גישה רב-תחומית למשפט, לעולם העסקי ולטכנולוגיה, המשלבת חשיבה אסטרטגית, ראייה רחבה ומחויבות למצוינות מקצועית.</p>' +
+          '<p>בעל תואר שני משולב במשפטים מאוניברסיטת תל אביב ומאוניברסיטת קליפורניה, ברקלי (UC Berkeley), וכן בוגר שתי תוכניות לימוד מקצועיות באוניברסיטת הרווארד (Harvard University): מדעי המחשב לעורכי דין (CS50\'s Computer Science for Lawyers) וניתוח פיננסי והערכת שווי לעורכי דין (Financial Analysis and Valuation for Lawyers).</p>' +
+          '<p>אני מאמין במתן שירות משפטי אישי, יסודי ומוקפד, המבוסס על ידע מעמיק, חשיבה יצירתית והבנת צורכי הלקוח, תוך חתירה להשגת הפתרון המשפטי המיטבי עבורו.</p>',
+        'profile-flip-to-bio':  'לצפייה בביוגרפיה',
+        'profile-flip-to-card': 'חזרה לפרטי הקשר',
 
         'approach-eyebrow': 'כיצד אנו עובדים',
         'approach-h2':      'ייעוץ משפטי שבאמת עוזר',
@@ -2471,6 +2593,15 @@
         'lang-he': 'العبرية',
         'lang-ar': 'العربية',
 
+        'profile-flip-name': 'المحامي مارون منصور',
+        'profile-flip-photo-alt': 'مارون منصور، محامٍ',
+        'profile-flip-bio':
+          '<p>محامٍ ذو مقاربة متعددة التخصصات في القانون وعالم الأعمال والتكنولوجيا، يجمع بين التفكير الاستراتيجي والرؤية الواسعة والالتزام بالتميز المهني.</p>' +
+          '<p>حاصل على درجة ماجستير مشتركة في القانون من جامعة تل أبيب وجامعة كاليفورنيا، بيركلي (UC Berkeley)، وخريج برنامجين مهنيين من جامعة هارفارد (Harvard University): علوم الحاسوب للمحامين (CS50’s Computer Science for Lawyers) والتحليل المالي وتقييم الشركات للمحامين (Financial Analysis and Valuation for Lawyers).</p>' +
+          '<p>أؤمن بتقديم خدمة قانونية شخصية ودقيقة وشاملة، قائمة على معرفة عميقة وتفكير إبداعي وفهم حقيقي لاحتياجات العميل، سعياً لتحقيق أفضل حل قانوني ممكن له.</p>',
+        'profile-flip-to-bio':  'عرض السيرة الذاتية',
+        'profile-flip-to-card': 'العودة إلى بيانات التواصل',
+
         'contact-eyebrow':'تواصل معنا',
         'contact-h2':     'لنتحدث عن<br>مسألتك القانونية',
         'contact-sub':    'استشاراتنا سرية تماماً. أخبرنا بما يقلقك - وسنخبرك بالضبط أين تقف الأمور وكيف يمكننا المساعدة.',
@@ -2534,6 +2665,42 @@
       }
     };
 
+    /* ── Profile card flip ─────────────────────────────────────────── */
+    function updateProfileFlipA11y(lang) {
+      const flipEl = document.getElementById('profile-flip');
+      if (!flipEl) return;
+
+      const flipped = flipEl.classList.contains('is-flipped');
+      const key = flipped ? 'profile-flip-to-card' : 'profile-flip-to-bio';
+      const label = T[lang]?.[key] || T.en[key];
+
+      flipEl.setAttribute('aria-pressed', flipped);
+      flipEl.setAttribute('aria-label', label);
+
+      const front = flipEl.querySelector('.profile-card');
+      const back  = flipEl.querySelector('.profile-card--back');
+      if (front) front.setAttribute('aria-hidden', flipped ? 'true' : 'false');
+      if (back)  back.setAttribute('aria-hidden', flipped ? 'false' : 'true');
+    }
+
+    (function() {
+      const flipEl = document.getElementById('profile-flip');
+      if (!flipEl) return;
+
+      function toggleFlip() {
+        flipEl.classList.toggle('is-flipped');
+        updateProfileFlipA11y(document.documentElement.lang);
+      }
+
+      flipEl.addEventListener('click', toggleFlip);
+      flipEl.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          toggleFlip();
+        }
+      });
+    })();
+
     /* ── Language switcher ─────────────────────────────────────────── */
     function setLang(lang) {
       const html = document.documentElement;
@@ -2555,6 +2722,13 @@
         const val = T[lang]?.[el.dataset.i18nPlaceholder];
         if (val !== undefined) el.placeholder = val;
       });
+
+      document.querySelectorAll('[data-i18n-alt]').forEach(el => {
+        const val = T[lang]?.[el.dataset.i18nAlt];
+        if (val !== undefined) el.alt = val;
+      });
+
+      updateProfileFlipA11y(lang);
 
       const titles = {
         en: 'Maroun Mansour - Attorney at Law',
